@@ -2,7 +2,7 @@ name: Maintain GitHub Streak
 
 on:
   schedule:
-    - cron: "30 8 * * *"   # 08:30 UTC ≈ 12:00 Tehran
+    - cron: "30 8 * * *"
   workflow_dispatch:
 
 jobs:
@@ -30,3 +30,4 @@ jobs:
           user-name: ${{ secrets.MY_GITHUB_USER_NAME }}
           user-email: ${{ secrets.MY_GITHUB_USER_EMAIL }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          branch-name: "main"
