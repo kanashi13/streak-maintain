@@ -2,7 +2,7 @@ name: Maintain GitHub Streak
 
 on:
   schedule:
-    - cron: "30 8 * * *"
+    - cron: "30 8 * * *"   # 08:30 UTC ≈ 12:00 Tehran
   workflow_dispatch:
 
 jobs:
@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
 
@@ -29,4 +30,3 @@ jobs:
           user-name: ${{ secrets.MY_GITHUB_USER_NAME }}
           user-email: ${{ secrets.MY_GITHUB_USER_EMAIL }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          branch-name: "main"
