@@ -9,13 +9,13 @@ jobs:
   auto-streak:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write   # مجوز لازم برای git push
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          ref: main   # اطمینان از checkout شاخهٔ main
+          ref: main   # اطمینان از checkout شاخهٔ اصلی
 
       - name: Create or Update Streak File
         run: |
